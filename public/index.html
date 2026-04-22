@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单分期还款计划生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>订单分期还款计划生成器</h1>
+            <p>高性能、高可用的分期还款计算工具</p>
+        </header>
+
+        <div class="calculator">
+            <div class="input-section">
+                <h2>贷款信息</h2>
+                <form id="loanForm">
+                    <div class="form-group">
+                        <label for="loanAmount">借款总额 (元):</label>
+                        <input type="number" id="loanAmount" min="100" max="1000000" step="100" value="10000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="annualInterestRate">年利率 (%):</label>
+                        <input type="number" id="annualInterestRate" min="1" max="50" step="0.1" value="6" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="totalPeriods">总期数 (月):</label>
+                        <input type="number" id="totalPeriods" min="1" max="360" step="1" value="12" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="repaymentMethod">还款方式:</label>
+                        <select id="repaymentMethod">
+                            <option value="equal_principal">等额本金</option>
+                            <option value="equal_installment">等额本息</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" id="calculateBtn">计算还款计划</button>
+                </form>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h2>还款计划详情</h2>
+                <div class="summary">
+                    <div class="summary-item">
+                        <span>总还款额:</span>
+                        <strong id="totalRepayment">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>总利息:</span>
+                        <strong id="totalInterest">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>月均还款:</span>
+                        <strong id="monthlyAverage">-</strong>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="repaymentTable">
+                        <thead>
+                            <tr>
+                                <th>期数</th>
+                                <th>还款日期</th>
+                                <th>本金 (元)</th>
+                                <th>利息 (元)</th>
+                                <th>当期还款 (元)</th>
+                                <th>剩余本金 (元)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="actions">
+                    <button id="exportBtn">导出CSV</button>
+                    <button id="resetBtn">重新计算</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>计算中...</p>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

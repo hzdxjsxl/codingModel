@@ -73,4 +73,4 @@ async function getLoanInfo() {
 }
 
 // 页面加载完成后获取借款信息
-window.addEventListener('DOMContentLoaded', getLoanInfo);
+window.addEventListener('DOMContentLoaded', getLoanInfo); 

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单分期还款计划生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>订单分期还款计划生成器</h1>
+    <div class="loan-info">
+      <h2>借款信息</h2>
+      <div class="info-item">
+        <span class="label">借款总额：</span>
+        <span id="totalAmount" class="value">加载中...</span>
+      </div>
+      <div class="info-item">
+        <span class="label">年利率：</span>
+        <span id="interestRate" class="value">加载中...</span>
+      </div>
+      <div class="info-item">
+        <span class="label">总期数：</span>
+        <span id="totalPeriods" class="value">加载中...</span>
+      </div>
+    </div>
+    <div class="payment-schedule">
+      <h2>还款计划</h2>
+      <table id="scheduleTable">
+        <thead>
+          <tr>
+            <th>期数</th>
+            <th>还款金额</th>
+            <th>本金</th>
+            <th>利息</th>
+            <th>剩余本金</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody">
+          <tr>
+            <td colspan="5">加载中...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
